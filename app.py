@@ -86,7 +86,11 @@ def make_context(df, metrics, namyangju):
 
 
 def ask_openai(question, context):
-    api_key = st.secrets.get("OPENAI_API_KEY", os.getenv("OPENAI_API_KEY", ""))
+    api_key = os.getenv("OPENAI_API_KEY", "")
+    try:
+        api_key = st.secrets.get("OPENAI_API_KEY", api_key)
+    except Exception:
+        pass
     if not api_key:
         return None, "OPENAI_API_KEY가 설정되지 않았습니다. 통계 요약과 그래프는 사용할 수 있지만 자연어 AI 답변에는 API 키가 필요합니다."
     if OpenAI is None:
