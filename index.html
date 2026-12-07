@@ -32,8 +32,8 @@ function table(id,heads,rows){document.getElementById(id).innerHTML="<thead><tr>
 const heads=["구분","대상 월","방문자 수 월 누계 (명·월)","방문자 월평균 (명)","외식 소비액 합계 (억 원)","외식 소비 월평균 (억 원)"];
 let a=avg(all,12);table("annualTable",heads,[["2025년","1~12월",fmt(all.v),fmt(a.v),fmt(all.s),fmt(a.s)]]);
 const halves=[["상반기",data.slice(0,6)],["하반기",data.slice(6,12)]];
-table("halfTable",heads,halves.map(([n,r])=>{let t=total(r),m=avg(t,r.length);return[n,"6개월",fmt(t.v),fmt(m.v),fmt(t.s),fmt(m.s)]}));
+table("halfTable",heads,halves.map(([n,r])=>{let t=total(r),m=avg(t,r.length);return[n,n==="상반기"?"1~6월":"7~12월",fmt(t.v),fmt(m.v),fmt(t.s),fmt(m.s)]}));
 const quarters=[["1분기",data.slice(0,3)],["2분기",data.slice(3,6)],["3분기",data.slice(6,9)],["4분기",data.slice(9,12)]];
-table("quarterTable",heads,quarters.map(([n,r])=>{let t=total(r),m=avg(t,r.length);return[n,"3개월",fmt(t.v),fmt(m.v),fmt(t.s),fmt(m.s)]}));
+table("quarterTable",heads,quarters.map(([n,r])=>{let t=total(r),m=avg(t,r.length);return[n,`${r[0][0].slice(5,7)}~${r[2][0].slice(5,7)}월`,fmt(t.v),fmt(m.v),fmt(t.s),fmt(m.s)]}));
 table("monthlyTable",["월","외지인 방문자 수 (명)","일반외식업 소비액 (억 원)"],data.map(d=>[Number(d[0].slice(5))+"월",fmt(d[1]),fmt(d[2])]));
 </script></body></html>
