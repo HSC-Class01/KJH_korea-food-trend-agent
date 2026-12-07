@@ -1,47 +1,33 @@
-# 부산불꽃축제 소비 트렌드 대시보드
+# 부산불꽃축제 소비 트렌드 대시보드 + AI 분석 에이전트
 
-2025년 부산광역시 월별 외지인 방문자 수와 일반외식업 소비액을 시각화하는 Streamlit 대시보드입니다.
+## 구성
+- `index.html`: GitHub Pages 정적 대시보드
+- `data/monthly_metrics.csv`: 2025년 부산 월별 방문자·일반외식업 소비 데이터
+- `data/namyangju_visitors.csv`: 남양주시 거주자 부산 방문 참고 데이터
+- `agent.py`: OpenAI Responses API를 사용하는 로컬 분석 에이전트 예제
+- `API_KEY_SETUP.md`: API 키 설정 안내
+- `.github/workflows/deploy-pages.yml`: GitHub Pages 자동 배포 워크플로
 
-## 주요 화면
+## GitHub Pages 배포
+1. 저장소의 **Settings → Pages**로 이동합니다.
+2. Build and deployment의 Source를 **GitHub Actions**로 설정합니다.
+3. `main` 브랜치에 push하면 Pages 워크플로가 실행됩니다.
+4. Actions 탭에서 배포 작업이 성공하면 Settings → Pages에 표시된 URL로 접속합니다.
 
-- 2025년 11월 핵심 지표 카드
-- 부산 외지인 방문자 수 월별 추이
-- 일반외식업 소비액 월별 추이
-- 10월과 11월 비교 그래프
-- 11월과 1~10월 월평균 비교
-- 월별 데이터 표
-- 남양주시 거주자의 부산 방문 추이(참고)
-
-AI 질문 기능과 OpenAI API 연결은 포함하지 않습니다. 데이터를 불러와 통계와 그래프를 표시하는 대시보드입니다.
-
-## 실행 방법
-
-Python 3.10 이상을 권장합니다.
-
-```bash
-git clone https://github.com/HSC-Class01/KJH_korea-food-trend-agent.git
-cd KJH_korea-food-trend-agent
+## AI 에이전트 실행
+Python 3.10 이상에서:
+```powershell
 python -m venv .venv
-```
-
-가상환경을 활성화한 뒤 패키지를 설치합니다.
-
-```bash
+.venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
-streamlit run app.py
 ```
+API 키를 설정한 뒤:
+```powershell
+python agent.py
+```
+API 키 설정 방법은 `API_KEY_SETUP.md`를 확인하세요.
 
-브라우저에서 Streamlit이 안내하는 로컬 주소를 열면 대시보드를 볼 수 있습니다. API 키 설정은 필요하지 않습니다.
-
-## 데이터 설명
-
-- `data/monthly_metrics.csv`: 부산광역시 2025년 월별 전체 외지인 방문자 수 및 일반외식업 소비액
-- `data/namyangju_visitors.csv`: 경기도 남양주시 거주자의 월별 부산 방문자 수
-
-방문자 수는 제공된 표의 과학적 표기 값을 정수로 옮긴 근사치입니다. 소비액 원자료 단위는 천원이며 대시보드에서는 억 원 단위로 환산된 값을 사용합니다. 남양주시 자료는 특정 거주지역의 참고 사례로 전체 외지인 방문객을 대표하지 않습니다.
-
-## 해석상 한계
-
-- 소비 데이터가 월 단위이므로 2025년 11월 15일 부산불꽃축제 당일 또는 축제 전후 며칠의 소비효과를 분리할 수 없습니다.
-- 11월의 변화가 축제 때문에 발생했다고 단정할 수 없습니다. 계절성, 날씨, 공휴일 및 다른 행사 등의 영향이 분리되지 않았습니다.
-- 현재 대시보드는 월별 기술통계와 시각화 도구이며, 축제의 인과효과를 추정하는 모델이 아닙니다.
+## 분석상 한계
+- 축제 개최일은 2025년 11월 15일이며 데이터는 월 단위라 당일/전후 효과를 분리할 수 없습니다.
+- 방문자 기간별 합계는 월별 누계(명·월)이며 고유 방문자 수가 아닙니다.
+- 계절성, 날씨, 공휴일, 다른 행사 등의 영향을 통제하지 않았으므로 축제의 인과효과를 입증하지 않습니다.
