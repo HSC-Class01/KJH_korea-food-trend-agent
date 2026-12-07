@@ -1,2 +1,1 @@
-streamlit>=1.35.0
-pandas>=2.0.0
+openai>=1.0.0\nstreamlit>=1.35.0\npandas>=2.0.0\n
