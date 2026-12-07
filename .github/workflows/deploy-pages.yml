@@ -1,6 +1,8 @@
 name: Deploy static dashboard to GitHub Pages
 
 on:
+  schedule:
+    - cron: "17 0 * * *"
   push:
     branches: ["main"]
   workflow_dispatch:
@@ -25,8 +27,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          enablement: true
+          python-version: "3.12"
+      - name: Crawl festival news RSS
+        run: python scripts/crawl_news.py
       - name: Prepare static site
         run: |
           mkdir -p _site
